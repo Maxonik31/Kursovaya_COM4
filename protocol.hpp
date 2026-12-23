@@ -23,10 +23,3 @@ void parse_header(std::array<char, head_size> header,std::uint32_t& kod, std::ui
 //гайд для запуска:
 //    .\build\server.exe
 //    .\build\client.exe
-
-void test(){
-
-    --||--
-
-    throw std::exception("err");
-}
