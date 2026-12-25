@@ -6,13 +6,13 @@
 #include <vector>
 #include <string>
 
-void receive_file(sockpp::tcp_socket sock){  
+void receive_file(sockpp::tcp_socket& sock){  
     // читаем заголовок ровно 16 байт (head_size указано в protocol.hpp)
     std::array<char, head_size> head{};
 
     ssize_t n = sock.read_n(head.data(), head.size()); //читаем в head заголовок и одновременно в n записываем размер заголовка в байт (для проверки)
     // проверка что весь заголовок получен, 16 = 4б кода + 4б имени + 8б изображения
-    if (n != 16) {
+    if (n != head.size()) {
         std::cout << "заголовок неполный"<<"\n";
         return;
     }
@@ -86,7 +86,7 @@ int main(){
             std::cout << "Ошибка подключения " <<"\n";
         }
         else{
-            receive_file(std::move(sock));
+            receive_file(sock); 
         }
         std::cout << "сервер ждет следующего подключения " <<"\n";
     }
